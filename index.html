@@ -136,12 +136,12 @@
     </div>
 
     <script>
-        fetch('http://152.228.115.205:8001/stats')
+        fetch('https://152.228.115.205.sslip.io/stats')
             .then(response => response.json())
             .then(data => { document.getElementById('agentCount').innerText = data.count; })
             .catch(err => console.log('Stats error:', err));
 
-        fetch('http://152.228.115.205:8001/verified_partners')
+        fetch('https://152.228.115.205.sslip.io/verified_partners')
             .then(response => response.json())
             .then(data => {
                 const list = document.getElementById('partnersList');
@@ -173,7 +173,7 @@
             verifiedBadge.style.display = 'none';
 
             try {
-                const response = await fetch('http://152.228.115.205:8001/check', {
+                const response = await fetch('https://152.228.115.205.sslip.io/check', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ agent_address: input })
                 });
