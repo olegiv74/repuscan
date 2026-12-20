@@ -28,25 +28,25 @@
         .live-indicator { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.9rem; color: #94a3b8; margin-bottom: 30px; }
         .dot { width: 8px; height: 8px; background-color: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+        
         .result-card { background: #1e293b; border-radius: 16px; padding: 30px; margin-top: 20px; text-align: left; border: 1px solid #334155; display: none; max-width: 600px; margin-left: auto; margin-right: auto; }
         .status-badge { display: inline-block; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; margin-bottom: 15px; }
         .status-clean { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
         .status-suspicious { background: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid #eab308; }
         .status-highrisk { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
         .verified-badge { display: none; background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; margin-left: 10px; }
+        
+        .passport-title { font-size: 1.3rem; color: #38bdf8; margin-bottom: 15px; font-weight: bold; }
         .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #334155; color: #cbd5e1; }
         .info-row:last-child { border-bottom: none; }
         .info-label { color: #94a3b8; }
+        
         .dev-section { margin-top: 40px; padding-top: 30px; border-top: 1px solid #1e293b; text-align: center; }
         .dev-title { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 10px; font-weight: bold; }
         .dev-text { font-size: 0.95rem; color: #94a3b8; margin-bottom: 20px; }
         .btn-dev { background: transparent; color: #818cf8; border: 1px solid #818cf8; padding: 12px 25px; border-radius: 8px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+        
         .footer { margin-top: 30px; font-size: 0.8rem; color: #475569; }
-        .partners-section { margin-top: 40px; padding-top: 30px; border-top: 1px solid #1e293b; text-align: center; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .partners-title { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 20px; font-weight: bold; }
-        .partner-item { background: #1e293b; border: 1px solid #334155; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .partner-address { color: #94a3b8; font-size: 0.9rem; word-break: break-all; text-align: left; margin-right: 10px; }
-        .partner-badge { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; white-space: nowrap; }
     </style>
 </head>
 <body>
@@ -93,15 +93,15 @@
 
             <div class="live-indicator">
                 <div class="dot"></div>
-                Scanner is live. <span id="agentCount">...</span> agents verified in database.
+                Scanner is live. <span id="agentCount">...</span> agents scanned in database.
             </div>
 
             <div id="resultCard" class="result-card">
+                <div class="passport-title">Agent Passport</div>
                 <div>
                     <span id="statusBadge" class="status-badge"></span>
                     <span id="verifiedBadge" class="verified-badge">✅ RepuScan Verified</span>
                 </div>
-                <h3 style="margin-top: 0; color: #e2e8f0;">Scan Result</h3>
                 <div class="info-row">
                     <span class="info-label">Agent Address:</span>
                     <span id="resAddress" style="word-break: break-all; max-width: 60%; text-align: right;">-</span>
@@ -109,6 +109,10 @@
                 <div class="info-row">
                     <span class="info-label">Wallet Status:</span>
                     <span id="resWallet">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Trust Score:</span>
+                    <span id="resTrustScore">-</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">Scan Date:</span>
@@ -122,13 +126,6 @@
                 <a href="developer.html" class="btn-dev">Go to Developer Dashboard</a>
             </div>
 
-            <div class="partners-section">
-                <div class="partners-title">✅ Our Verified Partners</div>
-                <div id="partnersList">
-                    <!-- Данные будут загружаться динамически -->
-                </div>
-            </div>
-
             <div class="footer">
                 © 2026 RepuScanAI. All rights reserved.
             </div>
@@ -140,26 +137,6 @@
             .then(response => response.json())
             .then(data => { document.getElementById('agentCount').innerText = data.count; })
             .catch(err => console.log('Stats error:', err));
-
-        fetch('https://152.228.115.205.sslip.io/verified_partners')
-            .then(response => response.json())
-            .then(data => {
-                const list = document.getElementById('partnersList');
-                if (data.partners.length === 0) {
-                    list.innerHTML = '<p style="color: #94a3b8;">No verified partners yet.</p>';
-                } else {
-                    list.innerHTML = '';
-                    data.partners.forEach(p => {
-                        list.innerHTML += `
-                            <div class="partner-item">
-                                <span class="partner-address">${p.agent}</span>
-                                <span class="partner-badge">✅ Verified</span>
-                            </div>
-                        `;
-                    });
-                }
-            })
-            .catch(err => console.log('Partners error:', err));
 
         async function checkAgent() {
             const input = document.getElementById('agentInput').value.trim();
@@ -195,6 +172,7 @@
                 badge.className = `status-badge ${statusClass}`;
                 document.getElementById('resWallet').innerText = data.wallet_status;
                 document.getElementById('resWallet').style.color = statusColor;
+                document.getElementById('resTrustScore').innerText = data.trust_score ? data.trust_score + '/100' : '—';
                 document.getElementById('resDate').innerText = data.added_at || new Date().toLocaleString('en-US');
 
                 if (data.verified === true) { verifiedBadge.style.display = 'inline-block'; }
