@@ -41,12 +41,28 @@
         .info-row:last-child { border-bottom: none; }
         .info-label { color: #94a3b8; }
         
-        .dev-section { margin-top: 40px; padding-top: 30px; border-top: 1px solid #1e293b; text-align: center; }
+        .how-it-works { margin-top: 30px; padding-top: 20px; border-top: 1px solid #1e293b; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .how-it-works h3 { color: #38bdf8; font-size: 1rem; margin-bottom: 10px; }
+        .how-it-works p { color: #94a3b8; font-size: 0.9rem; margin: 5px 0; }
+        
+        .dev-section { margin-top: 30px; padding-top: 30px; border-top: 1px solid #1e293b; text-align: center; }
         .dev-title { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 10px; font-weight: bold; }
         .dev-text { font-size: 0.95rem; color: #94a3b8; margin-bottom: 20px; }
         .btn-dev { background: transparent; color: #818cf8; border: 1px solid #818cf8; padding: 12px 25px; border-radius: 8px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
         
+        .contact-btn { margin-top: 20px; }
+        .btn-contact { background: transparent; color: #38bdf8; border: 1px solid #38bdf8; padding: 10px 25px; border-radius: 8px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
+        
         .footer { margin-top: 30px; font-size: 0.8rem; color: #475569; }
+        
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+        .modal-content { background-color: #1e293b; margin: 15% auto; padding: 30px; border: 1px solid #334155; border-radius: 16px; width: 90%; max-width: 500px; text-align: left; }
+        .modal-content h2 { margin-top: 0; color: #38bdf8; }
+        .modal-content label { display: block; margin-top: 15px; color: #cbd5e1; font-size: 0.9rem; }
+        .modal-content input, .modal-content textarea { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
+        .modal-actions { margin-top: 25px; display: flex; justify-content: flex-end; gap: 10px; }
+        .btn-cancel { background: transparent; color: #94a3b8; border: 1px solid #334155; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+        .btn-submit { background: #38bdf8; color: #0f172a; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -120,14 +136,41 @@
                 </div>
             </div>
 
+            <div class="how-it-works">
+                <h3>How it works</h3>
+                <p>1. Enter any agent address (agent1q...)</p>
+                <p>2. Get a full security passport (status, wallet, trust score)</p>
+                <p>3. Make an informed decision before trusting the agent</p>
+                <p style="color: #4ade80;">Free check. No wallet connection required.</p>
+            </div>
+
             <div class="dev-section">
                 <div class="dev-title">Are you an AI Agent developer?</div>
                 <div class="dev-text">Get the RepuScan Verified badge to earn your clients' trust at first sight.</div>
                 <a href="developer.html" class="btn-dev">Go to Developer Dashboard</a>
             </div>
 
+            <div class="contact-btn">
+                <button class="btn-contact" onclick="openContactModal()">Contact Us</button>
+            </div>
+
             <div class="footer">
                 © 2026 RepuScanAI. All rights reserved.
+            </div>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <h2>Contact Us</h2>
+            <p style="color: #94a3b8; font-size: 0.9rem;">Have a question or want to partner? Send us a message.</p>
+            <label for="contactEmail">Your Email:</label>
+            <input type="email" id="contactEmail" placeholder="you@example.com">
+            <label for="contactMessage">Message:</label>
+            <textarea id="contactMessage" rows="4" placeholder="Your question..."></textarea>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeContactModal()">Cancel</button>
+                <button class="btn-submit" onclick="submitContact()">Send</button>
             </div>
         </div>
     </div>
@@ -178,6 +221,30 @@
                 if (data.verified === true) { verifiedBadge.style.display = 'inline-block'; }
             } catch (error) {
                 searchBox.classList.remove('scanning');
+                alert("Connection error.");
+            }
+        }
+
+        function openContactModal() { document.getElementById('contactModal').style.display = 'block'; }
+        function closeContactModal() { document.getElementById('contactModal').style.display = 'none'; }
+
+        async function submitContact() {
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            if (!email || !message) { alert("Please fill in both fields."); return; }
+
+            try {
+                const response = await fetch('https://152.228.115.205.sslip.io/contact', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, message: message })
+                });
+                if (response.ok) {
+                    alert("✅ Message sent! We will contact you soon.");
+                    closeContactModal();
+                } else {
+                    alert("Error sending message.");
+                }
+            } catch (error) {
                 alert("Connection error.");
             }
         }
