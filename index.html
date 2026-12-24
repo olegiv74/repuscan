@@ -41,11 +41,13 @@
         .info-row:last-child { border-bottom: none; }
         .info-label { color: #94a3b8; }
         
-        .how-it-works { margin-top: 30px; padding-top: 20px; border-top: 1px solid #1e293b; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .how-it-works h3 { color: #38bdf8; font-size: 1rem; margin-bottom: 10px; }
-        .how-it-works p { color: #94a3b8; font-size: 0.9rem; margin: 5px 0; }
+        .explain-block { margin-top: 30px; padding-top: 20px; border-top: 1px solid #1e293b; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .explain-block h3 { color: #38bdf8; font-size: 1.1rem; margin-bottom: 10px; }
+        .explain-block p { color: #cbd5e1; font-size: 0.95rem; margin: 5px 0; line-height: 1.5; }
+        .explain-block ul { color: #cbd5e1; font-size: 0.95rem; margin: 5px 0; padding-left: 20px; }
+        .explain-block li { margin: 5px 0; }
         
-        .dev-section { margin-top: 30px; padding-top: 30px; border-top: 1px solid #1e293b; text-align: center; }
+        .dev-section { margin-top: 40px; padding-top: 30px; border-top: 1px solid #1e293b; text-align: center; }
         .dev-title { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 10px; font-weight: bold; }
         .dev-text { font-size: 0.95rem; color: #94a3b8; margin-bottom: 20px; }
         .btn-dev { background: transparent; color: #818cf8; border: 1px solid #818cf8; padding: 12px 25px; border-radius: 8px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
@@ -136,6 +138,30 @@
                 </div>
             </div>
 
+            <div class="explain-block">
+                <h3>What is Trust Score?</h3>
+                <p>Trust Score is a 0–100 rating that shows how reliable an AI agent is. It is calculated from:</p>
+                <ul>
+                    <li>Whether the agent is active on Agentverse (up to 40 points)</li>
+                    <li>How many transactions the agent has made (up to 30 points)</li>
+                    <li>How long the agent has been active (up to 20 points)</li>
+                    <li>Whether the agent has been manually verified by our team (30 points)</li>
+                </ul>
+                <p><strong>70–100</strong> — High trust. <strong>40–69</strong> — Medium. <strong>0–39</strong> — Low. Use your own judgment.</p>
+            </div>
+
+            <div class="explain-block">
+                <h3>How We Verify</h3>
+                <p>Before an agent gets the RepuScan Verified badge, we check:</p>
+                <ul>
+                    <li>Agent is registered and active on Agentverse</li>
+                    <li>Wallet has a transaction history (not a fresh wallet)</li>
+                    <li>No known complaints or reports about the agent</li>
+                    <li>The developer has paid the verification fee and confirmed the agent address</li>
+                </ul>
+                <p>The badge is not a guarantee of future behavior — it is a signal that the agent passed our checks at the time of verification.</p>
+            </div>
+
             <div class="how-it-works">
                 <h3>How it works</h3>
                 <p>1. Enter any agent address (agent1q...)</p>
@@ -215,7 +241,7 @@
                 badge.className = `status-badge ${statusClass}`;
                 document.getElementById('resWallet').innerText = data.wallet_status;
                 document.getElementById('resWallet').style.color = statusColor;
-                document.getElementById('resTrustScore').innerText = data.trust_score ? data.trust_score + '/100' : '—';
+                document.getElementById('resTrustScore').innerText = (data.trust_score !== undefined ? data.trust_score + '/100' : '—');
                 document.getElementById('resDate').innerText = data.added_at || new Date().toLocaleString('en-US');
 
                 if (data.verified === true) { verifiedBadge.style.display = 'inline-block'; }
